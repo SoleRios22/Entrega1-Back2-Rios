@@ -1,0 +1,32 @@
+<h2>Iniciar Sesión</h2>
+
+<form id="loginForm">
+  <label>Email:</label>
+  <input type="email" name="email" required>
+
+  <label>Contraseña:</label>
+  <input type="password" name="password" required>
+
+  <button type="submit">Entrar</button>
+</form>
+
+<script>
+document.getElementById('loginForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const data = Object.fromEntries(new FormData(e.target).entries());
+
+  const res = await fetch('/api/sessions/login', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(data)
+  });
+
+  const result = await res.json();
+  if(result.token){
+    localStorage.setItem('token', result.token);
+    window.location.href = '/api/sessions/current?token=' + result.token;
+  } else {
+    alert('Credenciales inválidas');
+  }
+});
+</script>
